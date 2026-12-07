@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>آزمون آنلاین قرآن پایه هفتم - دروس  1 تا 4 </title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --glow-green: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #17153b 50%, #2e236c 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        body.anti-screenshot-active .container {
+            filter: blur(18px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .screenshot-shield {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.92);
+            color: #fff;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            gap: 12px;
+        }
+
+        .screenshot-shield.visible {
+            display: flex;
+        }
+
+        .screenshot-shield h2 {
+            font-size: 1.4rem;
+            color: #fca5a5;
+        }
+
+        .screenshot-shield p {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            max-width: 440px;
+            line-height: 1.7;
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
+            padding: 30px 24px;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .error-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .hidden { display: none !important; }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eef2ff;
+            color: var(--primary);
+            border: 2px solid #c7d2fe;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            direction: ltr;
+            transition: all 0.3s;
+        }
+
+        .timer-badge.warning {
+            background: #fef2f2;
+            color: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 5%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .lesson-tag {
+            font-size: 0.78rem;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .type-tag {
+            font-size: 0.76rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.75;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-item {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: #fff;
+            line-height: 1.55;
+        }
+
+        .option-item:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-circle {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .tf-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 22px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        .tf-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tf-card.true-card:hover,
+        .tf-card.true-card.selected {
+            border-color: #16a34a;
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.35);
+        }
+
+        .tf-card.false-card:hover,
+        .tf-card.false-card.selected {
+            border-color: #dc2626;
+            background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.3);
+        }
+
+        .tf-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            transition: transform 0.25s ease;
+        }
+
+        .true-card .tf-icon {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #86efac;
+        }
+
+        .false-card .tf-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 2px solid #fca5a5;
+        }
+
+        .tf-card.selected .tf-icon {
+            transform: scale(1.1);
+        }
+
+        .true-card.selected .tf-icon {
+            background: #16a34a;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+        }
+
+        .false-card.selected .tf-icon {
+            background: #dc2626;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+        }
+
+        .tf-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .match-stage {
+            position: relative;
+            background: linear-gradient(135deg, #0b1120 0%, #131c31 100%);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.06);
+        }
+
+        .match-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .match-board {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 76px 1fr;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .match-col-header {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-bottom: 4px;
+        }
+
+        .match-svg-layer {
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .match-svg-layer svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .glow-line {
+            stroke: #22c55e;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            fill: none;
+            filter: drop-shadow(0 0 6px #22c55e) drop-shadow(0 0 12px rgba(34, 197, 94, 0.8));
+            animation: dashFlow 1.6s linear infinite;
+            stroke-dasharray: 9 5;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -28; }
+        }
+
+        .match-node {
+            position: relative;
+            background: rgba(30, 41, 59, 0.92);
+            color: #f1f5f9;
+            border: 1.5px solid #334155;
+            border-radius: 13px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.5;
+            cursor: grab;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .match-node:active {
+            cursor: grabbing;
+        }
+
+        .match-node.left-node:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+        }
+
+        .match-node.right-node {
+            cursor: pointer;
+        }
+
+        .match-node.right-node.drag-over {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.65);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+            transform: scale(1.02);
+        }
+
+        .match-node.picked {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+            background: rgba(14, 116, 144, 0.35);
+        }
+
+        .match-node.connected {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.42);
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.32);
+        }
+
+        .port-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #64748b;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .match-node.connected .port-dot {
+            background: #4ade80;
+            box-shadow: 0 0 8px #22c55e, 0 0 14px #22c55e;
+        }
+
+        .match-status-bar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .clear-link-btn {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-link-btn:hover {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        .student-profile-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: right;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .profile-item strong {
+            color: #0f172a;
+        }
+
+        .score-circle {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .score-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.88rem;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 13px 8px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .sync-status {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .sync-loading { background: #fef3c7; color: #92400e; }
+        .sync-success { background: #d1fae5; color: #065f46; }
+        .sync-error { background: #fee2e2; color: #991b1b; }
+
+        .summary-title {
+            text-align: right;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .review-section {
+            max-height: 320px;
+            overflow-y: auto;
+            border-top: 2px solid #f1f5f9;
+            padding-top: 14px;
+            text-align: right;
+        }
+
+        .review-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            border-right: 4px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .review-item.correct { border-right-color: var(--success); background: #f0fdf4; }
+        .review-item.wrong { border-right-color: var(--danger); background: #fef2f2; }
+
+        .credit-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .student-profile-card,
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-board {
+                grid-template-columns: 1fr 48px 1fr;
+            }
+            .match-node {
+                font-size: 0.78rem;
+                padding: 9px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="screenshot-shield" id="screenshot-shield">
+    <h2>محافظت از محتوای آزمون فعال است</h2>
+    <p>گرفتن اسکرین‌شات یا خروج از صفحه در حین آزمون مجاز نیست. برای ادامه آزمون، روی دکمه زیر بزنید.</p>
+    <button type="button" class="btn btn-primary" style="max-width: 240px;" id="resume-after-shield-btn">بازگشت به آزمون</button>
+</div>
+
+<div class="container">
+    <!-- کادر وضعیت زمان‌بندی و شمارش معکوس آزمون -->
+    <div id="exam-schedule-box" style="display: none; padding: 14px 16px; border-radius: 14px; font-weight: 700; text-align: center; margin-bottom: 16px; line-height: 1.85; font-size: 0.92rem;">
+        <div id="exam-schedule-message"></div>
+        <div id="exam-countdown-timer" style="font-size: 1.05rem; font-weight: 800; margin-top: 4px; direction: ltr; display: inline-block; letter-spacing: 1px;"></div>
+    </div>
+
+    <div id="exam-container">
+    <!-- بخش ۱: فرم ورود اختصاصی با کد دانش‌آموزی -->
+    <div id="login-screen">
+        <span class="header-badge">پایه هفتم • مدرسه شهید چمران </span>
+        <h1>آزمون آنلاین قرآن پایه هفتم - دروس  1 تا 4</h1>
+        <p class="subtitle">
+            بخش واژگان و ترکیبات قرآنی- تدبر - نکات درس • ورود تنها با <strong>کد دانش‌آموزی</strong> مجاز است.
+        </p>
+
+        <div class="rules-box">
+            <strong>قوانین و ساختار آزمون:</strong><br>
+            • انتخاب <strong>۲۰ سوال تصادفی</strong> برای هر دانش‌آموز از مخزن <strong>100 سوال</strong> (چهارگزینه‌ای، وصل کردنی با درگ و دراپ  و صحیح/غلط).<br>
+            • هر دانش‌آموز حداکثر <strong>۲ بار</strong> فرصت شرکت در آزمون را دارد.<br>
+            • زمان هر سوال: دقیقاً <strong>۱ دقیقه (۶۰ ثانیه)</strong> است؛ در صورت اتمام زمان بدون پاسخ، نمره آن سوال صفر شده و سوال بعدی نمایش داده می‌شود.
+        </div>
+
+        <div id="login-error" class="error-alert"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="studentCode">کد دانش‌آموزی اختصاصی:</label>
+                <input type="text" id="studentCode" class="form-control" placeholder="کد دانش‌آموزی خود را وارد کنید" inputmode="numeric" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span>تایید کد و شروع / ادامه آزمون</span>
+                <span>⬅</span>
+            </button>
+        </form>
+        <div class="credit-footer">دبیر: اسماعیل قاضی نیا</div>
+    </div>
+
+    <!-- بخش ۲: صفحه نمایش سوالات -->
+    <div id="quiz-screen" class="hidden">
+        <div class="quiz-top-bar">
+            <span id="student-badge">دانش‌آموز: ---</span>
+            <span id="question-counter">سوال ۱ از ۲۰</span>
+            <div class="timer-badge" id="timer-badge">
+                <span>⏱</span>
+                <span id="timer-display">01:00</span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="badges-row">
+                <span class="lesson-tag" id="lesson-tag">درس ۶</span>
+                <span class="type-tag" id="type-tag">چهارگزینه‌ای</span>
+            </div>
+            <div class="question-text" id="question-text">متن سوال...</div>
+        </div>
+
+        <!-- بوم وصل کردنی با درگ و دراپ و خط نورانی سبز -->
+        <div id="match-stage" class="match-stage hidden">
+            <div class="match-hint">
+                موارد ستون اول را بکشید و روی ستون دوم رها کنید (یا روی دو مورد کلیک/لمس کنید) تا با خط نورانی سبز وصل شوند.
+            </div>
+            <div class="match-board" id="match-board">
+                <div class="match-col" id="match-left-col"></div>
+                <div class="match-svg-layer" id="match-svg-layer">
+                    <svg id="match-svg"></svg>
+                </div>
+                <div class="match-col" id="match-right-col"></div>
+            </div>
+            <div class="match-status-bar">
+                <span id="match-counter">اتصال‌ها: ۰ از ۴</span>
+                <button type="button" class="clear-link-btn" id="clear-match-btn">پاک کردن اتصال‌ها</button>
+            </div>
+        </div>
+
+        <!-- کارت‌های گرافیکی صحیح / غلط -->
+        <div id="tf-container" class="tf-grid hidden"></div>
+
+        <!-- گزینه‌های چهارگزینه‌ای -->
+        <div class="options-list" id="options-container"></div>
+
+        <button type="button" id="next-btn" class="btn btn-primary">ثبت پاسخ و سوال بعدی ⬅</button>
+    </div>
+
+    <!-- بخش ۳: کارنامه، مشخصات، خلاصه سوالات و ثبت نهایی -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <span class="header-badge">کارنامه و خلاصه آزمون</span>
+        <h1>نتایج آزمون ثبت شد</h1>
+        <p class="subtitle">مشخصات شما، نمره نهایی و خلاصه وضعیت سوالات در ادامه قابل مشاهده است.</p>
+
+        <div class="student-profile-card">
+            <div class="profile-item">نام و نام خانوادگی: <strong id="res-name">---</strong></div>
+            <div class="profile-item">کد دانش‌آموزی: <strong id="res-code">---</strong></div>
+            <div class="profile-item">نام پدر: <strong id="res-father">---</strong></div>
+            <div class="profile-item">نوبت شرکت در آزمون: <strong id="res-attempt">---</strong></div>
+        </div>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-total">از ۲۰ نمره</span>
+        </div>
+
+        <div id="sync-status" class="sync-status sync-loading">
+            ⏳ در حال ارسال نتایج به گوگل شیت...
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--success);" id="stat-correct">0</div>
+                <div class="stat-label">پاسخ صحیح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--danger);" id="stat-wrong">0</div>
+                <div class="stat-label">پاسخ غلط</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--warning);" id="stat-unanswered">0</div>
+                <div class="stat-label">صفر / بی‌پاسخ</div>
+            </div>
+        </div>
+
+        <div class="summary-title">خلاصه ۲۰ سوال آزمون:</div>
+        <div class="review-section" id="review-container"></div>
+    </div>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNuX0S2DrWZCumUrqaM_xeja7xVQY-6u_y-sj41phxIhJjo3rUjJxRQ3vMYixD3j5Q/exec";
+    // بازه فعال بودن آزمون: امروز ۱۶ آذر ۱۴۰۵ از ساعت ۲۱:۰۰ تا ۲۳:۵۹:۵۹ (به وقت ایران)
+    const EXAM_START_ISO = "2026-12-07T21:00:00+03:30";
+    const EXAM_END_ISO   = "2026-12-07T23:59:59+03:30";
+    const EXAM_SESSION_KEY = "active_exam_session_7th_quran_d14_v1";
+    const MAX_ATTEMPTS = 2;
+
+const authorizedStudents = {
+    // --- شعبه ۷۱ (قرآن ۱) ---
+    "2920951491": { name: "آتشکار ایمان", father: "" },
+    "2920952986": { name: "آقایاری قاریاغدی محمدرضا", father: "" },
+    "2920912569": { name: "احمد پور دیار", father: "" },
+    "2861082615": { name: "امیر علی زاده ژیار", father: "" },
+    "2920930893": { name: "اوج بگ متین", father: "" },
+    "6770100592": { name: "باقری زانا", father: "" },
+    "2920927213": { name: "بهرامی محمد", father: "" },
+    "2920946730": { name: "بهرامی قرمیش سیوان", father: "" },
+    "2920921584": { name: "تمدن فرزیا", father: "" },
+    "2920912917": { name: "حاجی ماهان", father: "" },
+    "2920949489": { name: "حاجی باپیرپور احسان", father: "" },
+    "2920945874": { name: "خلیلی محمد", father: "" },
+    "2920940643": { name: "دانشور پرهام", father: "" },
+    "2920924788": { name: "زاهدی شایان", father: "" },
+    "2920941585": { name: "سررای محمد", father: "" },
+    "2920908146": { name: "شاربان سینا", father: "" },
+    "2920886878": { name: "صالحی سهیل", father: "" },
+    "2920938525": { name: "عباسی مهیار", father: "" },
+    "2920914774": { name: "عزیزی اقدم محمد", father: "" },
+    "2920932101": { name: "فربخش سامیار", father: "" },
+    "2920914758": { name: "فیضی سارو", father: "" },
+    "2920914741": { name: "فیضی سیوان", father: "" },
+    "2920927574": { name: "قریشی آذر متین", father: "" },
+    "2920916416": { name: "قلیج امین", father: "" },
+    "2920953419": { name: "کرده متین", father: "" },
+    "2920840819": { name: "کریم فتاحی محمد", father: "" },
+    "2920922742": { name: "لشگری اقدم محمد", father: "" },
+    "2920951238": { name: "مام عزیزی سامی", father: "" },
+    "2920941682": { name: "مام عزیزی نیما", father: "" },
+    "2920927851": { name: "مددجو ماهان", father: "" },
+    "2920928295": { name: "مرادی آژوان", father: "" },
+    "2920929984": { name: "مصطفی زاده یاسر", father: "" },
+    "2920922424": { name: "مولودی آذرنژاد آرش", father: "" },
+    "6390136961": { name: "مینه قویطاسی محمد", father: "" },
+    "6390133537": { name: "نظامی سید کارو", father: "" },
+    "2920912471": { name: "یوسفی ماهان", father: "" },
+       "250": { name: "سمکو ", father: "" },
+       "251": { name: "سمکو1 ", father: "" },
+
+
+    // --- شعبه ۷۲ (قرآن ۱) ---
+    "2920916785": { name: "آرمان مبین", father: "" },
+    "6390135130": { name: "آشوری ماهان", father: "" },
+    "2920953338": { name: "اکرم سرا کاویان", father: "" },
+    "2920947982": { name: "امین علی آبادی کومار", father: "" },
+    "2920929992": { name: "بازیار سامیار", father: "" },
+    "2920928953": { name: "بایزیدی ماردین", father: "" },
+    "2920945823": { name: "پیشدادی سلیمان آباد پارسا", father: "" },
+    "2890701093": { name: "تاشه عرفان", father: "" },
+    "2920934449": { name: "جهانگر متین", father: "" },
+    "2920953362": { name: "حاجی احمدی دانا", father: "" },
+    "6390134622": { name: "حسین زاده چیا", father: "" },
+    "2920922181": { name: "خادمی احمد آباد ماتیار", father: "" },
+    "2920914928": { name: "دشتی کسرا", father: "" },
+    "2743701889": { name: "راد مرد مسکین ابراهیم", father: "" },
+    "6390134010": { name: "رسولی ماردین", father: "" },
+    "2920929615": { name: "سورانه هژیر", father: "" },
+    "2920927159": { name: "شکاک محمد", father: "" },
+    "2920915681": { name: "صوفی قربانی کلتپه قرمیش کیان", father: "" },
+    "2930447591": { name: "ظهرابی متین", father: "" },
+    "2920942387": { name: "عبداله پور روژمان", father: "" },
+    "2920935356": { name: "عزیززاده محمد", father: "" },
+    "6390136927": { name: "عزیزی اشکان", father: "" },
+    "6390136935": { name: "عزیزی شایان", father: "" },
+    "2940367876": { name: "فرح افزون ماردین", father: "" },
+    "2920937820": { name: "کاکانی محمد", father: "" },
+    "2920915169": { name: "کاوانی آرین", father: "" },
+    "2920937502": { name: "گندمی ساتیار", father: "" },
+    "2961213738": { name: "مام محمودی سید حسین", father: "" },
+    "6390134274": { name: "مجیدی قاری محمد", father: "" },
+    "2920927957": { name: "محمد امینی مبین", father: "" },
+    "2920923692": { name: "محمد پورمرنه پارسا", father: "" },
+    "2920915878": { name: "ملاویسه یادگار", father: "" },
+    "2920917293": { name: "مولودزاده مؤمن", father: "" },
+    "2920920987": { name: "ولی زاده قوزلو محمد", father: "" },
+      "252": { name: "2سمکو ", father: "" },
+      "253": { name: "سمکو3 ", father: "" },
+    "2920951191": { name: "یزدانیان قازانلو آژوان", father: "" }
+};
+
+    function normalizeDigits(str) {
+        const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+        const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+        return str.trim()
+            .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+            .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+    }
+
+    function getAttemptsKey(code) {
+        return "exam_attempts_7th_quran_d14_" + code;
+    }
+
+    function getStudentAttempts(code) {
+        return Number(localStorage.getItem(getAttemptsKey(code)) || "0");
+    }
+
+    // مخزن ۶۰ سوال استاندارد از درس ۶ و صفحه اول درس ۷ فایل پیوست
+    const questionBank = [
+    // ==================== سوالات چهارگزینه‌ای (mcq) ====================
+    {
+        id: 201,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "واژه «اعْبُدْ» در این درس به چه معناست؟",
+        options: ["عبادت کن", "توکل کن", "فراموش کن", "نگاه کن"],
+        answer: 0
+    },
+    {
+        id: 202,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در ترکیب «عَلَيْنَا وَعَلَى النَّاسِ»، «عَلَيْنَا» به چه معناست؟",
+        options: ["بر ما", "بر شما", "بر آنها", "به سوی ما"],
+        answer: 0
+    },
+    {
+        id: 203,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "در آیه «قُلْ يَا أَيُّهَا النَّاسُ قَدْ جَاءَكُمُ الْحَقُّ مِن رَّبِّكُمْ...»، «الْحَقُّ مِن رَّبِّكُمْ» به چه چیزی اشاره دارد؟",
+        options: ["قرآن و پیام حق و هدایت‌بخش که از سوی پروردگار آمده است.", "گمان و پندارهای نادرست مردم.", "ثروت و دارایی‌های دنیوی.", "سخنانی بدون پشتوانه و دلیل."],
+        answer: 0
+    },
+    {
+        id: 204,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "معادل فارسی دقیق سه واژه «كُلّ»، «شَيْء» و «قَدِير» به ترتیب کدام است؟",
+        options: ["هر، همه - چیز - توانا", "چیز - توانا - هر، همه", "بگو - قطعاً - بر", "آمد - به سوی - او"],
+        answer: 0
+    },
+    {
+        id: 205,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "معادل فارسی صحیح دو واژه «مُحْسِنِينَ» و «مُؤْمِنِينَ» به ترتیب کدام است؟",
+        options: ["نیکوکاران - مؤمنان", "راستگویان - دانایان", "مسلمانان - مهاجران", "ظالمان - کافران"],
+        answer: 0
+    },
+    {
+        id: 206,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«وَلَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ» ← «و ...... ...... ...... نیکوکاران را.»",
+        options: ["از بین نمی‌بریم پاداش", "فراموش نمی‌کنیم عمل", "تباه نمی‌سازیم اجر", "کم نمی‌گذاریم مزد"],
+        answer: 0
+    },
+    {
+        id: 207,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در ترکیب «إِلٰهَكُمْ»، واژه «إِلٰه» به چه معناست؟",
+        options: ["معبود، خدا", "برادر", "پاداش", "قوم"],
+        answer: 0
+    },
+    {
+        id: 208,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "کدام عبارت قرآنی بیانگر آن است که پاداش نیکوکاران از بین نمی‌رود؟",
+        options: ["وَلَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ", "وَلَكِنَّ أَكْثَرَ النَّاسِ لَا يَشْكُرُونَ", "اللَّهُ الْوَاحِدُ", "عَلَيْنَا وَعَلَى النَّاسِ"],
+        answer: 0
+    },
+    {
+        id: 209,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ» ← «بدانید (فقط) با یاد ...... آرام می‌گیرد ...... .»",
+        options: ["خدا - دل‌ها", "قرآن - جان‌ها", "پیامبر - قلب‌ها", "خدا - اندیشه‌ها"],
+        answer: 0
+    },
+    {
+        id: 210,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۲",
+        q: "کدام عبارت قرآنی به این معناست که «و لیکن مردم (به) خودشان ظلم می‌کنند»؟",
+        options: ["وَلَكِنَّ النَّاسَ أَنفُسَهُمْ يَظْلِمُونَ", "إِنَّ اللَّهَ لَا يَظْلِمُ النَّاسَ شَيْئًا", "أَلَا إِنَّ وَعْدَ اللَّهِ حَقٌّ", "وَلَكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ"],
+        answer: 0
+    },
+    {
+        id: 211,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "ترجمه دقیق دو ترکیب «ذَلِكَ مِن فَضْلِ اللَّهِ» و «عَلَيْنَا وَعَلَى النَّاسِ» به ترتیب کدام است؟",
+        options: ["این از لطف و رحمت خداست - بر ما و بر مردم", "بر ما و بر مردم - این از لطف و رحمت خداست", "خدای یگانه - دین پدران من", "این از رحمت خداست - بر شما و بر مردم"],
+        answer: 0
+    },
+    {
+        id: 212,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "ترجمه صحیح دو ترکیب «اللَّيْلِ وَالنَّهَارِ» و «فِي السَّمَاوَاتِ وَالْأَرْضِ» به ترتیب کدام است؟",
+        options: ["شب و روز - در آسمان‌ها و زمین", "در آسمان‌ها و زمین - شب و روز", "خورشید و ماه - در شب و روز", "در زمین و آسمان - گروه و قوم"],
+        answer: 0
+    },
+    {
+        id: 213,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "واژه «أَبَانَا» در ترکیب «قالُوا يَا أَبَانَا» از چه اجزایی تشکیل شده و به چه معناست؟",
+        options: ["أَبَا + نَا : پدر ما", "أَب + كُمْ : پدر شما", "أَبِي + نَا : پدران ما", "أَخَا + نَا : برادر ما"],
+        answer: 0
+    },
+    {
+        id: 214,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "در عبارت «قَدْ جَاءَكُمُ الْحَقُّ مِن رَّبِّكُمْ»، «مِن رَّبِّكُمْ» به چه معناست؟",
+        options: ["از سوی پروردگارتان", "به سوی پروردگارتان", "بر پروردگارمان", "از نزد پروردگارشان"],
+        answer: 0
+    },
+    {
+        id: 215,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در ترکیب «مِلَّةَ آبَائِي»، «آبَائِي» به چه معناست؟",
+        options: ["پدران من", "پدران شما", "پدران ما", "پدرانشان"],
+        answer: 0
+    },
+    {
+        id: 216,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در جمله «وَاتَّبَعْتُ مِلَّةَ آبَائِي...»، «اتَّبَعْتُ» به چه معناست؟",
+        options: ["پیروی کردم", "شکر کردم", "توکل کردم", "گفتم"],
+        answer: 0
+    },
+    {
+        id: 217,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "کدام واژه قرآنی به معنای «اجازه» است؟",
+        options: ["إِذْن", "صِراط", "شَدِيد", "عَزِيز"],
+        answer: 0
+    },
+    {
+        id: 218,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "در عبارت «إِنَّ فِي اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ»، «اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ» چگونه ترجمه می‌شود؟",
+        options: ["آمد و شد شب و روز", "تفاوت رنگ شب و روز", "طولانی بودن شب و روز", "نابودی شب و روز"],
+        answer: 0
+    },
+    {
+        id: 219,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "پیام اصلی آیه «كِتابٌ أَنزَلْناهُ إِلَيْكَ لِتُخْرِجَ النَّاسَ مِنَ الظُّلُماتِ إِلَى النُّورِ بِإِذْنِ رَبِّهِمْ إِلَى صِراطِ الْعَزِيزِ الْحَمِيدِ» چیست؟",
+        options: ["قرآن کتاب هدایت است که انسان را از تاریکی‌های جهل و گمراهی به سوی نور و راه خدای شکست‌ناپذیر ستوده می‌رساند.", "قرآن تنها برای خواندن ظاهری بدون توجه به هدایت آن نازل شده است.", "انسان بدون نیاز به هدایت الهی می‌تواند از تاریکی‌ها خارج شود.", "راه خدا تنها مخصوص گروهی خاص در گذشته بوده است."],
+        answer: 0
+    },
+    {
+        id: 220,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در واژه‌های قرآنی «قَوْمِ» و «رَبِّ»، کسره پایانی به جای کدام ضمیر آمده و چه معنایی دارد؟",
+        options: ["به جای ضمیر «ي» (متکلم وحده) آمده و به معنای «قوم من» و «پروردگار من» است.", "به جای ضمیر «ك» آمده و به معنای «قوم تو» است.", "به جای ضمیر «هُ» آمده و به معنای «قوم او» است.", "به جای ضمیر «نَا» آمده و به معنای «قوم ما» است."],
+        answer: 0
+    },
+    {
+        id: 221,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "کدام واژه قرآنی به معنای «عبادت کنید» است؟",
+        options: ["اعْبُدُوا", "لَا تَعْقِلُونَ", "قَالَ", "أَجْر"],
+        answer: 0
+    },
+    {
+        id: 222,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "طبق آیه «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»، تنها راه رسیدن به آرامش واقعی دل‌ها چیست؟",
+        options: ["یاد خدا («بِذِكْرِ اللَّهِ»)", "جمع‌آوری مال و ثروت فراوان", "دوری از مردم و سکوت مطلق", "تکیه بر قدرت‌های مادی"],
+        answer: 0
+    },
+    {
+        id: 223,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "ترجمه صحیح دو واژه «قَالَ» و «يَا» به ترتیب کدام است؟",
+        options: ["گفت - ای", "ای - گفت", "عبادت کنید - پاداش", "من، م - معبود، خدا"],
+        answer: 0
+    },
+    {
+        id: 224,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۲",
+        q: "ترکیب «لِـ + المُؤْمِنِينَ» چگونه نوشته و معنا می‌شود؟",
+        options: ["لِلْمُؤْمِنِينَ : برای مؤمنان", "لِأَلْمُؤْمِنِينَ : برای مؤمنان", "لِلْمُؤْمِنِينَ : به مؤمنان", "لِمُؤْمِنِينَ : برای مؤمن"],
+        answer: 0
+    },
+    {
+        id: 225,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "در ترکیب «عَلَى + هُمْ»، معنای صحیح آن کدام است؟",
+        options: ["بر آنها", "به سوی آنها", "بر شما", "از آنها"],
+        answer: 0
+    },
+    {
+        id: 226,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "ترجمه دقیق دو ترکیب «أَخَاهُمْ هُودًا» و «إِلٰهَكُمْ» به ترتیب کدام است؟",
+        options: ["برادرشان (حضرت) هود را - معبود شما، خدای شما", "معبود شما، خدای شما - برادرشان (حضرت) هود را", "گفت ای قوم من - پس آیا اندیشه نمی‌کنید؟", "و به سوی (قوم) عاد - خدا را عبادت کنید"],
+        answer: 0
+    },
+    {
+        id: 227,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در جمله «قُلِ اللَّهُ خالِقُ كُلِّ شَيْءٍ وَهُوَ الْواحِدُ الْقَهَّارُ»، آفریننده همه چیز با کدام دو صفت معرفی شده است؟",
+        options: ["یگانه و مقتدر («الْواحِدُ الْقَهَّارُ»)", "شکست‌ناپذیر و ستوده", "بخشنده و مهربان", "شنوا و دانا"],
+        answer: 0
+    },
+    {
+        id: 228,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "ترجمه صحیح دو ترکیب «إِلَيْهِ» و «إِلَى اللَّهِ» به ترتیب کدام است؟",
+        options: ["به سوی او، به سویش - به سوی خدا", "به سوی خدا - به سوی او، به سویش", "بر او، بر آن - به سوی شما", "بر آنها - بر آن، بر او"],
+        answer: 0
+    },
+    {
+        id: 229,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "ترجمه دقیق دو ترکیب «أَإِنَّكَ لَأَنتَ يُوسُفُ» و «أَجْرَ الْمُحْسِنِينَ» به ترتیب کدام است؟",
+        options: ["آیا تو همان یوسف هستی؟ - پاداش نیکوکاران را", "پاداش نیکوکاران را - آیا تو همان یوسف هستی؟", "گفتند ای پدر ما - او بسیار آمرزنده و مهربان است", "آیا شما یوسف هستید؟ - عمل نیکوکاران را"],
+        answer: 0
+    },
+    {
+        id: 230,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در عبارت «رَبِّي وَرَبِّكُمْ»، «رَبِّي» به چه معناست؟",
+        options: ["پروردگار من", "پروردگار شما", "پروردگار ما", "پروردگار او"],
+        answer: 0
+    },
+    {
+        id: 231,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در آیات این جلسه، حضرت هود (ع) و حضرت صالح (ع) چگونه به قوم خود معرفی شده‌اند؟",
+        options: ["به عنوان برادرشان که از میان خودشان برای دعوت به پرستش خدای یکتا فرستاده شده‌اند.", "به عنوان حاکمان نظامی برای سلطه بر مردم.", "به عنوان بازرگانانی برای امور تجاری.", "به عنوان بیگانگانی از سرزمین‌های دوردست."],
+        answer: 0
+    },
+    {
+        id: 232,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "معادل فارسی صحیح ترکیب «وَلِلَّهِ» (وَ + لِـ + الله) کدام است؟",
+        options: ["و برای خداست", "و به سوی خداست", "و از سوی خداست", "و بر خداست"],
+        answer: 0
+    },
+    {
+        id: 233,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در جمله «كِتابٌ أَنزَلْناهُ إِلَيْكَ»، ضمیر «هُ» به چه واژه‌ای بازمی‌گردد؟",
+        options: ["كِتابٌ (قرآن)", "النَّاسَ (مردم)", "النُّورِ (نور)", "صِراطِ (راه)"],
+        answer: 0
+    },
+    {
+        id: 234,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "معادل فارسی صحیح دو ترکیب «عَلَيْهِ» و «عَلَى + هُمْ» به ترتیب کدام است؟",
+        options: ["بر او، بر آن - بر آنها", "بر آنها - بر او، بر آن", "به سوی شما - قطعاً آمد شما را", "به سوی او - به سوی خدا"],
+        answer: 0
+    },
+    {
+        id: 235,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "با توجه به آیه «إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ»، نیکوکاران (محسنین) چه ویژگی‌هایی دارند؟",
+        options: ["تقوا پیشه می‌کنند و در برابر سختی‌ها و مشکلات صبر و شکیبایی می‌ورزند.", "تنها در هنگام آسایش خدا را یاد می‌کنند.", "در برابر خطاهای دیگران انتقام‌جویی می‌کنند.", "از انجام کارهای نیک دلسرد می‌شوند."],
+        answer: 0
+    },
+    {
+        id: 236,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در عبارت «وَاتَّبَعْتُ مِلَّةَ آبَائِي إِبْرَاهِيمَ وَإِسْحَاقَ وَيَعْقُوبَ»، نام کدام پیامبران ذکر شده است؟",
+        options: ["ابراهیم و اسحاق و یعقوب", "نوح و هود و صالح", "موسی و هارون و عیسی", "یوسف و یعقوب و اسماعیل"],
+        answer: 0
+    },
+    {
+        id: 237,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "ترجمه صحیح دو ترکیب «فَاعْبُدْهُ» (فَـ + اعْبُدْ + هُ) و «وَتَوَكَّلْ عَلَيْهِ» به ترتیب کدام است؟",
+        options: ["پس عبادت کن او را - و توکل کن بر او", "و توکل کن بر او - پس عبادت کن او را", "پس بپرست او را - و از او بترس", "و یاد کن او را - و بر او تکیه کن"],
+        answer: 0
+    },
+    {
+        id: 238,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۲",
+        q: "عبارت «أَلَا إِنَّ وَعْدَ اللَّهِ حَقٌّ» چه حقیقتی را بیان می‌کند؟",
+        options: ["وعده‌های الهی حق و قطعی است و حتماً تحقق می‌یابد، هرچند بیشتر مردم از آن آگاه نباشند.", "وعده‌های خدا تنها گاهی محقق می‌شود.", "وعده‌های خدا در گرو دانش بیشتر مردم است.", "بیشتر مردم از حقیقت وعده خدا آگاه‌اند."],
+        answer: 0
+    },
+    {
+        id: 239,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در ترکیب قرآنی «وَوَيْلٌ لِلْكافِرِينَ»، حرف «لِـ» در «لِلْكافِرِينَ» چگونه معنا می‌شود؟",
+        options: ["از آنجا که کلمه «وَيْل» را «وای بر» معنا می‌کنیم، دیگر نیازی نیست حرف «لـ» معنا شود.", "حتماً باید به صورت «برای» ترجمه شود.", "به معنای «از» ترجمه می‌شود.", "به معنای «در» ترجمه می‌شود."],
+        answer: 0
+    },
+    {
+        id: 240,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "هرگاه به آخر کلمه‌ای «ون» یا «ین» اضافه شود، آن کلمه چگونه معنا می‌شود؟",
+        options: ["به صورت جمع معنا می‌شود (مانند: مُحْسِن ← مُحْسِنِينَ : نیکوکاران).", "به صورت مفرد مؤنث معنا می‌شود.", "به صورت فعل ماضی معنا می‌شود.", "به صورت صفت تفضیلی معنا می‌شود."],
+        answer: 0
+    },
+    {
+        id: 241,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "ترجمه دقیق دو ترکیب «هُوَ الَّذِي» و «آياتُ الكِتابِ» به ترتیب کدام است؟",
+        options: ["او کسی است که - نشانه‌های کتاب", "نشانه‌های کتاب - او کسی است که", "در آسمان‌ها و زمین - شب و روز", "کسی که آفرید - نشانه‌های قرآن"],
+        answer: 0
+    },
+    {
+        id: 242,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«بِإِذْنِ رَبِّهِمْ إِلَى صِراطِ الْعَزِيزِ الْحَمِيدِ» ← «به ...... ...... به سوی ...... (خداوند) ...... ستوده»",
+        options: ["اجازه پروردگارشان - راه - شکست‌ناپذیر", "فرمان پروردگارتان - مسیر - توانای", "اجازه پروردگارمان - راه - دانای", "لطف پروردگارشان - خانه - مهربان"],
+        answer: 0
+    },
+    {
+        id: 243,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ» ← «بر او ...... ...... و ...... ...... روی می‌آورم.»",
+        options: ["توکل کردم - به سوی او", "تکیه کردم - نزد او", "توکل کردم - بر او", "امید بستم - به سوی خدا"],
+        answer: 0
+    },
+    {
+        id: 244,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "ترجمه دقیق سه واژه «مُسْلِمُونَ»، «مُهَاجِرُونَ» و «ظَالِمُونَ» به ترتیب کدام است؟",
+        options: ["مسلمانان - مهاجران - ظالمان", "آفرینندگان - راستگویان - کافران", "مؤمنان - نیکوکاران - دانایان", "مسلمانان - ظالمان - مهاجران"],
+        answer: 0
+    },
+    {
+        id: 245,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "کدام عبارت قرآنی بیانگر آن است که خداوند نشانه‌ها را برای گروهی که آگاه و دانا هستند توضیح می‌دهد؟",
+        options: ["يُفَصِّلُ الآياتِ لِقَوْمٍ يَعْلَمُونَ", "مَا خَلَقَ اللَّهُ ذَلِكَ إِلَّا بِالحَقِّ", "هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِياءً", "إِنَّ فِي اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ"],
+        answer: 0
+    },
+    {
+        id: 246,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "کدام واژه قرآنی به معنای «راه» است؟",
+        options: ["صِراط", "إِذْن", "وَيْل", "ظُلُمات"],
+        answer: 0
+    },
+    {
+        id: 247,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "واژه «عَالِمِينَ» به چه معناست؟",
+        options: ["دانایان", "راستگویان", "نیکوکاران", "آفرینندگان"],
+        answer: 0
+    },
+    {
+        id: 248,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "کدام مصراع با مفهوم جمله «فَمَنِ اهْتَدَىٰ فَإِنَّمَا يَهْتَدِي لِنَفْسِهِ وَمَن ضَلَّ فَإِنَّمَا يَضِلُّ عَلَيْهَا» هم‌معناست؟",
+        options: ["هر چه کنی به خود کنی", "ابر و باد و مه و خورشید و فلک در کارند", "با توکل زانوی اشتر ببند", "تو نیکی می‌کن و در دجله انداز"],
+        answer: 0
+    },
+    {
+        id: 249,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "ترجمه صحیح واژه قرآنی «وَاحِد» کدام گزینه است؟",
+        options: ["یگانه، یک", "شکر نمی‌کنند", "لطف و رحمت", "دین، آیین"],
+        answer: 0
+    },
+    {
+        id: 250,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "ترجمه صحیح دو ترکیب «وَوَيْلٌ لِلْكافِرِينَ» و «مِنْ عَذابٍ شَدِيدٍ» به ترتیب کدام است؟",
+        options: ["و وای بر کافران - از عذاب سخت", "از عذاب سخت - و وای بر کافران", "و وای بر ظالمان - از کیفر دردناک", "و رحمت بر مؤمنان - از عذاب سخت"],
+        answer: 0
+    },
+    {
+        id: 251,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در ترجمه جمله «وَلَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ»، چند اشتباه وجود دارد؟\n«و از بین نمی‌بریم پاداش نیکوکاران را»",
+        options: ["۱ اشتباه", "۲ اشتباه", "۳ اشتباه", "بدون اشتباه"],
+        answer: 3
+    },
+    {
+        id: 252,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«قالَ أَنَا يُوسُفُ وَهٰذا أَخِي» ← «گفت: ...... ...... هستم و ...... ...... من است.»",
+        options: ["من یوسف - این برادر", "من یوسف - آن پدر", "او یوسف - این برادر", "من یوسف - این دوست"],
+        answer: 0
+    },
+    {
+        id: 253,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "واژه قرآنی «عَمَّا» از ترکیب چه کلماتی ساخته شده و به چه معناست؟",
+        options: ["عَنْ + ما : از آنچه", "عَلَى + ما : بر آنچه", "مِنْ + ما : از آنچه", "فِي + ما : در آنچه"],
+        answer: 0
+    },
+    {
+        id: 254,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۲",
+        q: "در ترکیب «لِـ + الله»، حرف «لِـ» به چه معناست؟",
+        options: ["برای", "در", "از", "آنچه"],
+        answer: 0
+    },
+    {
+        id: 255,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«مَا خَلَقَ اللَّهُ ذَلِكَ إِلَّا بِالحَقِّ» ← «...... نکرد ...... اینها را ...... ...... (به درستی)»",
+        options: ["خلق - خدا - مگر - به حق", "آفرید - پروردگار - جز - با عدل", "قرار داد - خدا - مگر - برای شما", "نابود - خدا - جز - به حق"],
+        answer: 0
+    },
+    {
+        id: 256,
+        type: "mcq",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "ترجمه صحیح دو واژه «لَيْل» و «نَهار» به ترتیب کدام است؟",
+        options: ["شب - روز", "روز - شب", "ماه - خورشید", "نور - کتاب"],
+        answer: 0
+    },
+    {
+        id: 257,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در عبارت «اللَّهُ الْوَاحِدُ»، واژه «الْوَاحِدُ» به چه معناست؟",
+        options: ["یگانه، یک", "بخشنده", "آمرزنده", "پاداش‌دهنده"],
+        answer: 0
+    },
+    {
+        id: 258,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "ترجمه صحیح واژه «جاهِل» کدام گزینه است؟",
+        options: ["نادان، بی‌خرد", "نیکوکار", "بسیار آمرزنده", "راستگو"],
+        answer: 0
+    },
+    {
+        id: 259,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "ترجمه عبارت قرآنی زیر را کامل کنید:\n«ذَلِكَ مِن فَضْلِ اللَّهِ عَلَيْنَا وَعَلَى النَّاسِ» ← «و ...... از ...... و ...... خداست بر ...... و بر ......»",
+        options: ["این - لطف - رحمت - ما - مردم", "آن - بخشش - هدایت - شما - مؤمنان", "این - نعمت - برکت - ما - بندگان", "آن - لطف - آمرزش - ایشان - مردم"],
+        answer: 0
+    },
+    {
+        id: 260,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "عبارت «إِلَى اللَّهِ مَرْجِعُكُمْ» چه حقیقتی را به انسان یادآوری می‌کند؟",
+        options: ["بازگشت همه انسان‌ها به سوی خداست و هر کس در برابر اعمال خود پاسخگوست.", "انسان پس از مرگ به جای دیگری بازنمی‌گردد.", "بازگشت انسان تنها به سوی زمین است.", "سرنوشت انسان در دست دیگران است."],
+        answer: 0
+    },
+    {
+        id: 261,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در عبارت «إِلَى صِراطِ الْعَزِيزِ الْحَمِيدِ»، دو صفت خداوند کدام است؟",
+        options: ["شکست‌ناپذیر (عزتمند) و ستوده", "یگانه و مقتدر", "آمرزنده و مهربان", "دانا و حکیم"],
+        answer: 0
+    },
+    {
+        id: 262,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "ترجمه صحیح دو واژه «عَلَى» و «هَا» به ترتیب کدام است؟",
+        options: ["بر - آن، ش، او", "آن، ش، او - بر", "هر، همه - چیز", "به سوی، به - قطعاً"],
+        answer: 0
+    },
+    {
+        id: 263,
+        type: "mcq",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "جمله «وَلَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ» چه اطمینانی به نیکوکاران می‌دهد؟",
+        options: ["پاداش و زحمت نیکوکاران نزد خداوند هرگز از بین نمی‌رود و ضایع نمی‌شود.", "پاداش نیکوکاران تنها در دنیا داده می‌شود.", "برخی کارهای نیک ممکن است نادیده گرفته شود.", "نیکوکاری تنها مخصوص پیامبران است."],
+        answer: 0
+    },
+    {
+        id: 264,
+        type: "mcq",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "کدام واژه قرآنی به معنای «نهان» است؟",
+        options: ["غَيْب", "أَمْر", "عَنْ", "تَوَكَّلْ"],
+        answer: 0
+    },
+    {
+        id: 265,
+        type: "mcq",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "ترجمه دقیق دو ترکیب «مِنَ الظُّلُماتِ» و «إِلَى النُّورِ» به ترتیب کدام است؟",
+        options: ["از تاریکی‌ها - به سوی نور (روشنایی)", "به سوی نور - از تاریکی‌ها", "از عذاب سخت - و وای بر کافران", "در تاریکی‌ها - در روشنایی"],
+        answer: 0
+    },
+
+    // ==================== سوالات وصل کردنی (match) ====================
+    {
+        id: 301,
+        type: "match",
+        lesson: "درس ۱ - جلسه ۲ (نکات قرآنی)",
+        q: "حروف، کسره و ضمیرهای قرآنی را به نکته یا معنای درستشان وصل کنید:",
+        leftTitle: "مورد قرآنی",
+        rightTitle: "نکته / معنا",
+        leftItems: ["لِـ + النَّاسِ", "لِـ + المُؤْمِنِينَ", "قَوْمِ و رَبِّ", "لِـ در «لِلْكافِرِينَ»"],
+        rightItems: [
+            "کسره پایانی به جای «ي» (قوم من، پروردگار من)",
+            "حذف الف اول «ال» ← «لِلنَّاسِ» (برای مردم)",
+            "پس از «وَيْل» (وای بر)، دیگر نیاز به معنای جداگانه «لـ» نیست",
+            "حذف الف اول «ال» ← «لِلْمُؤْمِنِينَ» (برای مؤمنان)"
+        ],
+        correctMap: { 0: 1, 1: 3, 2: 0, 3: 2 },
+        answerSummary: "لِـ+النَّاسِ←لِلنَّاسِ (برای مردم) | لِـ+المُؤْمِنِينَ←لِلْمُؤْمِنِينَ (برای مؤمنان) | قَوْمِ و رَبِّ←کسره به جای «ي» | لِـ در لِلْكافِرِينَ←پس از وَيْل"
+    },
+    {
+        id: 302,
+        type: "match",
+        lesson: "درس ۴ - جلسه ۱ (نکات قرآنی)",
+        q: "جمع‌های قرآنی و اجزای ترکیب را به معنای صحیحشان وصل کنید:",
+        leftTitle: "واژه / ترکیب",
+        rightTitle: "معنای فارسی",
+        leftItems: ["مُحْسِنِينَ", "مُسْلِمُونَ و مُهَاجِرُونَ", "صَادِقِينَ و عَالِمِينَ", "أَبَانَا (أَبَا + نَا)"],
+        rightItems: [
+            "مسلمانان و مهاجران",
+            "نیکوکاران",
+            "پدر ما",
+            "راستگویان و دانایان"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "مُحْسِنِينَ←نیکوکاران | مُسْلِمُونَ و مُهَاجِرُونَ←مسلمانان و مهاجران | صَادِقِينَ و عَالِمِينَ←راستگویان و دانایان | أَبَانَا←پدر ما"
+    },
+    {
+        id: 303,
+        type: "match",
+        lesson: "درس ۴ - جلسه ۱ (نکات قرآنی)",
+        q: "واژگان جمع و صفات را به ترجمه درستشان وصل کنید:",
+        leftTitle: "واژه قرآنی",
+        rightTitle: "ترجمه فارسی",
+        leftItems: ["ظَالِمُونَ", "خَالِقُونَ", "كَافِرِينَ و كَافِرُونَ", "جاهِل"],
+        rightItems: [
+            "آفرینندگان",
+            "ظالمان",
+            "نادان، بی‌خرد",
+            "کافران"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "ظَالِمُونَ←ظالمان | خَالِقُونَ←آفرینندگان | كَافِرِينَ و كَافِرُونَ←کافران | جاهِل←نادان، بی‌خرد"
+    },
+    {
+        id: 304,
+        type: "match",
+        lesson: "درس ۳ - جلسه ۱ و ۲ (نکات قرآنی)",
+        q: "ترکیب‌ها و واژه‌های درس سوم را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنا / توضیح",
+        leftItems: ["عَمَّا", "وَلِلَّهِ", "فَاعْبُدْهُ", "لَا يَشْكُرُونَ"],
+        rightItems: [
+            "و برای خداست",
+            "عَنْ + ما : از آنچه",
+            "شکر نمی‌کنند (منفی)",
+            "پس عبادت کن او را"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "عَمَّا←عَنْ+ما (از آنچه) | وَلِلَّهِ←و برای خداست | فَاعْبُدْهُ←پس عبادت کن او را | لَا يَشْكُرُونَ←شکر نمی‌کنند"
+    },
+    {
+        id: 305,
+        type: "match",
+        lesson: "درس ۲ - جلسه ۱ و ۲ (نکات قرآنی)",
+        q: "ترکیب‌ها و ضمیرهای درس دوم را به معنای درستشان وصل کنید:",
+        leftTitle: "ترکیب قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["عَلَى + هَا", "عَلَى + هُمْ", "إِلَى + كُمْ", "رَبِّي"],
+        rightItems: [
+            "بر آنها",
+            "بر آن، بر او",
+            "پروردگار من",
+            "به سوی شما"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "عَلَى+هَا←بر آن، بر او | عَلَى+هُمْ←بر آنها | إِلَى+كُمْ←به سوی شما | رَبِّي←پروردگار من"
+    },
+    {
+        id: 306,
+        type: "match",
+        lesson: "درس ۴ - جلسه ۲ (نکات قرآنی)",
+        q: "واژگان و ضمیرهای درس چهارم (جلسه دوم) را به معنای درستشان وصل کنید:",
+        leftTitle: "واژه / ترکیب",
+        rightTitle: "معنا / مرجع",
+        leftItems: ["إِذْن", "صِراط", "رَبِّهِمْ", "«هُ» در «أَنزَلْناهُ»"],
+        rightItems: [
+            "راه",
+            "اجازه",
+            "بازگشت به «كِتابٌ» (قرآن)",
+            "پروردگارشان"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "إِذْن←اجازه | صِراط←راه | رَبِّهِمْ←پروردگارشان | «هُ» در أَنزَلْناهُ←کِتابٌ (قرآن)"
+    },
+    {
+        id: 307,
+        type: "match",
+        lesson: "درس ۱ - جلسه ۱ (واژگان و ترکیبات)",
+        q: "واژگان و ترکیبات درس اول (جلسه اول) را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["هُوَ و الَّذِي", "شَمْس و قَمَر", "قَوْم و حَقّ", "اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ"],
+        rightItems: [
+            "خورشید و ماه",
+            "او - کسی که",
+            "آمد و شد شب و روز",
+            "گروه، قوم - درستی، حق"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "هُوَ و الَّذِي←او - کسی که | شَمْس و قَمَر←خورشید و ماه | قَوْم و حَقّ←گروه، قوم - درستی، حق | اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ←آمد و شد شب و روز"
+    },
+    {
+        id: 308,
+        type: "match",
+        lesson: "درس ۱ - جلسه ۲ (ترکیبات و عبارات)",
+        q: "ترکیب‌ها و عبارات درس اول (جلسه دوم) را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["مَا فِي السَّمَاوَاتِ وَالْأَرْضِ", "وَعْدَ اللَّهِ و أَكْثَرَهُمْ", "لَا يَعْلَمُونَ", "يَا أَيُّهَا النَّاسُ"],
+        rightItems: [
+            "وعده خدا - بیشترشان",
+            "آنچه در آسمان‌ها و زمین است",
+            "ای مردم",
+            "نمی‌دانند"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "مَا فِي السَّمَاوَاتِ وَالْأَرْضِ←آنچه در آسمان‌ها و زمین است | وَعْدَ اللَّهِ و أَكْثَرَهُمْ←وعده خدا - بیشترشان | لَا يَعْلَمُونَ←نمی‌دانند | يَا أَيُّهَا النَّاسُ←ای مردم"
+    },
+    {
+        id: 309,
+        type: "match",
+        lesson: "درس ۲ - جلسه ۱ (واژگان و مفاهیم)",
+        q: "واژگان و مفاهیم درس دوم (جلسه اول) را به معنای درستشان وصل کنید:",
+        leftTitle: "مورد قرآنی",
+        rightTitle: "معنا / توضیح",
+        leftItems: ["كُلّ، شَيْء، قَدِير", "قَدْ و هُ", "إِلَى اللَّهِ مَرْجِعُكُمْ", "مِن رَّبِّكُمْ"],
+        rightItems: [
+            "قطعاً - او، ش، آن",
+            "هر، همه - چیز - توانا",
+            "از سوی پروردگارتان",
+            "به سوی خدا است بازگشت شما"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "كُلّ، شَيْء، قَدِير←هر، همه - چیز - توانا | قَدْ و هُ←قطعاً - او، ش، آن | إِلَى اللَّهِ مَرْجِعُكُمْ←به سوی خدا است بازگشت شما | مِن رَّبِّكُمْ←از سوی پروردگارتان"
+    },
+    {
+        id: 310,
+        type: "match",
+        lesson: "درس ۲ - جلسه ۲ (واژگان و ترکیبات)",
+        q: "واژگان و ترکیبات درس دوم (جلسه دوم) را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["قَالَ و يَا", "إِلٰهَكُمْ", "أَفَلَا تَعْقِلُونَ", "أَخَاهُمْ هُودًا"],
+        rightItems: [
+            "معبود شما، خدای شما",
+            "گفت - ای",
+            "برادرشان (حضرت) هود را",
+            "پس آیا اندیشه نمی‌کنید؟"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "قَالَ و يَا←گفت - ای | إِلٰهَكُمْ←معبود شما، خدای شما | أَفَلَا تَعْقِلُونَ←پس آیا اندیشه نمی‌کنید؟ | أَخَاهُمْ هُودًا←برادرشان (حضرت) هود را"
+    },
+    {
+        id: 311,
+        type: "match",
+        lesson: "درس ۳ - جلسه ۱ و ۲ (واژگان و ترکیبات)",
+        q: "واژگان و ترکیبات درس سوم را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["اعْبُدْ و غَيْب", "مِلَّةَ آبَائِي", "الْوَاحِدُ", "عَلَيْنَا وَعَلَى النَّاسِ"],
+        rightItems: [
+            "دین پدران من، آیین پدران من",
+            "عبادت کن - نهان",
+            "بر ما و بر مردم",
+            "یگانه، یک"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "اعْبُدْ و غَيْب←عبادت کن - نهان | مِلَّةَ آبَائِي←دین پدران من، آیین پدران من | الْوَاحِدُ←یگانه، یک | عَلَيْنَا وَعَلَى النَّاسِ←بر ما و بر مردم"
+    },
+    {
+        id: 312,
+        type: "match",
+        lesson: "درس ۴ - جلسه ۱ (ترکیبات و مفاهیم)",
+        q: "ترکیب‌ها و عبارات درس چهارم (جلسه اول) را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["أَ، هَلْ و أَنتُم", "أَإِنَّكَ لَأَنتَ يُوسُفُ", "هُوَ الْغَفُورُ الرَّحِيمُ", "لَا يُضِيعُ"],
+        rightItems: [
+            "آیا تو همان یوسف هستی؟",
+            "آیا - شما",
+            "از بین نمی‌برد",
+            "او بسیار آمرزنده و مهربان است"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "أَ، هَلْ و أَنتُم←آیا - شما | أَإِنَّكَ لَأَنتَ يُوسُفُ←آیا تو همان یوسف هستی؟ | هُوَ الْغَفُورُ الرَّحِيمُ←او بسیار آمرزنده و مهربان است | لَا يُضِيعُ←از بین نمی‌برد"
+    },
+    {
+        id: 313,
+        type: "match",
+        lesson: "درس ۴ - جلسه ۲ (ترکیبات و مفاهیم)",
+        q: "ترکیب‌ها و صفات درس چهارم (جلسه دوم) را به معنای درستشان وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "معنای فارسی",
+        leftItems: ["مِنَ الظُّلُماتِ و إِلَى النُّورِ", "وَوَيْلٌ لِلْكافِرِينَ و مِنْ عَذابٍ شَدِيدٍ", "الْواحِدُ الْقَهَّارُ", "الْعَزِيزِ الْحَمِيدِ"],
+        rightItems: [
+            "و وای بر کافران - از عذاب سخت",
+            "از تاریکی‌ها - به سوی نور",
+            "شکست‌ناپذیر (عزتمند) و ستوده",
+            "یگانه و مقتدر"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "مِنَ الظُّلُماتِ و إِلَى النُّورِ←از تاریکی‌ها - به سوی نور | وَوَيْلٌ لِلْكافِرِينَ و مِنْ عَذابٍ شَدِيدٍ←و وای بر کافران - از عذاب سخت | الْواحِدُ الْقَهَّارُ←یگانه و مقتدر | الْْعَزِيزِ الْحَمِيدِ←شکست‌ناپذیر (عزتمند) و ستوده"
+    },
+    {
+        id: 314,
+        type: "match",
+        lesson: "درس ۱ تا ۴ (تدبر و مفاهیم آیات)",
+        q: "عبارت قرآنی را به پیام یا مفهوم مربوط در کتاب درسی وصل کنید:",
+        leftTitle: "عبارت قرآنی",
+        rightTitle: "مفهوم / پیام",
+        leftItems: [
+            "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+            "إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ...",
+            "وَمَا أَنَا عَلَيْكُم بِوَكِيلٍ",
+            "أَلَا إِنَّ وَعْدَ اللَّهِ حَقٌّ"
+        ],
+        rightItems: [
+            "تقوا و صبر موجب حفظ پاداش نیکوکاران نزد خداست",
+            "تنها با یاد خدا دل‌ها آرامش می‌گیرند",
+            "وعده‌های الهی حق و قطعی است",
+            "پیامبر ابلاغ‌کننده است و هر کس مسئول عمل خویش است"
+        ],
+        correctMap: { 0: 1, 1: 0, 2: 3, 3: 2 },
+        answerSummary: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ←آرامش دل‌ها با یاد خدا | إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ...←حفظ پاداش با تقوا و صبر | وَمَا أَنَا عَلَيْكُم بِوَكِيلٍ←مسئولیت هر کس با خودش است | أَلَا إِنَّ وَعْدَ اللَّهِ حَقٌّ←حق و قطعی بودن وعده خدا"
+    },
+
+    // ==================== سوالات صحیح / غلط (tf) ====================
+    {
+        id: 401,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "واژه «اعْبُدْ» به معنای «توکل کن» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 1
+    },
+    {
+        id: 402,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در ترکیب «عَلَيْنَا وَعَلَى النَّاسِ»، عبارت «عَلَيْنَا» به معنای «بر ما» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 403,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "در آیه «قُلْ يَا أَيُّهَا النَّاسُ قَدْ جَاءَكُمُ الْحَقُّ مِن رَّبِّكُمْ»، «الْحَقُّ مِن رَّبِّكُمْ» به پیام حق و هدایت‌بخش الهی اشاره دارد.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 404,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "واژه «قَدِير» به معنای «توانا» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 405,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "معادل فارسی واژه «مُحْسِنِينَ» عبارت «نیکوکاران» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 406,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "عبارت «وَلَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ» به معنای «و از بین نمی‌بریم پاداش نیکوکاران را» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 407,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "واژه «إِلٰه» در ترکیب «إِلٰهَكُمْ» به معنای «برادر» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 1
+    },
+    {
+        id: 408,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "طبق آیه «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»، دل‌ها با یاد خدا آرامش می‌گیرند.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 409,
+        type: "tf",
+        lesson: "درس ۱ - جلسه ۲",
+        q: "عبارت «وَلَكِنَّ النَّاسَ أَنفُسَهُمْ يَظْلِمُونَ» به این معناست که «و لیکن مردم به خودشان ظلم می‌کنند».",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 410,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "ترکیب «ذَلِكَ مِن فَضْلِ اللَّهِ» به معنای «این از لطف و رحمت خداست» ترجمه می‌شود.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 411,
+        type: "tf",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "ترکیب «فِي السَّمَاوَاتِ وَالْأَرْضِ» به معنای «در شب و روز» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 1
+    },
+    {
+        id: 412,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۱",
+        q: "ترکیب «أَبَانَا» (أَبَا + نَا) به معنای «پدر ما» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 413,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۱",
+        q: "عبارت «مِن رَّبِّكُمْ» به معنای «از سوی پروردگارتان» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 414,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "در ترکیب «مِلَّةَ آبَائِي»، واژه «آبَائِي» به معنای «پدران ما» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 1
+    },
+    {
+        id: 415,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۲",
+        q: "واژه «اتَّبَعْتُ» در جمله «وَاتَّبَعْتُ مِلَّةَ آبَائِي...» به معنای «پیروی کردم» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 416,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "واژه قرآنی «إِذْن» به معنای «اجازه» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 417,
+        type: "tf",
+        lesson: "درس ۱ - جلسه ۱",
+        q: "در عبارت «إِنَّ فِي اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ»، «اخْتِلَافِ اللَّيْلِ وَالنَّهَارِ» به معنای «آمد و شد شب و روز» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 418,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "در واژه‌های «قَوْمِ» و «رَبِّ»، کسره پایانی به جای ضمیر «ي» آمده و به معنای «قوم من» و «پروردگار من» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 419,
+        type: "tf",
+        lesson: "درس ۲ - جلسه ۲",
+        q: "واژه «اعْبُدُوا» به معنای «عبادت کنید» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 420,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در جمله «قُلِ اللَّهُ خالِقُ كُلِّ شَيْءٍ وَهُوَ الْواحِدُ الْقَهَّارُ»، خداوند با دو صفت «یگانه» و «مقتدر» معرفی شده است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 421,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "ترکیب «وَلِلَّهِ» به معنای «و از سوی خداست» ترجمه می‌شود.",
+        options: ["صحیح است", "غلط است"],
+        answer: 1
+    },
+    {
+        id: 422,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "در جمله «كِتابٌ أَنزَلْناهُ إِلَيْكَ»، ضمیر «هُ» به «كِتابٌ» بازمی‌گردد.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 423,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "واژه «عَمَّا» از ترکیب «عَنْ + ما» ساخته شده و به معنای «از آنچه» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 424,
+        type: "tf",
+        lesson: "درس ۳ - جلسه ۱",
+        q: "واژه قرآنی «غَيْب» به معنای «نهان» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    },
+    {
+        id: 425,
+        type: "tf",
+        lesson: "درس ۴ - جلسه ۲",
+        q: "ترکیب «مِنَ الظُّلُماتِ» به معنای «از تاریکی‌ها» و «إِلَى النُّورِ» به معنای «به سوی نور» است.",
+        options: ["صحیح است", "غلط است"],
+        answer: 0
+    }
+];
+
+    let currentStudent = null;
+    let selectedQuestions = [];
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+    let isExamActive = false;
+
+    let draggedLeftIdx = null;
+    let pickedLeftIdx = null;
+
+    const QUESTION_TIME_LIMIT = 60;
+    let timeLeft = QUESTION_TIME_LIMIT;
+    let questionTimerInterval = null;
+
+    const shieldEl = document.getElementById("screenshot-shield");
+    const resumeShieldBtn = document.getElementById("resume-after-shield-btn");
+
+    function triggerScreenshotShield() {
+        if (!isExamActive) return;
+        document.body.classList.add("anti-screenshot-active");
+        shieldEl.classList.add("visible");
+    }
+
+    function hideScreenshotShield() {
+        document.body.classList.remove("anti-screenshot-active");
+        shieldEl.classList.remove("visible");
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            requestAnimationFrame(() => drawMatchGlowLines());
+        }
+    }
+
+    resumeShieldBtn.addEventListener("click", hideScreenshotShield);
+
+    document.addEventListener("visibilitychange", () => {
+        if (isExamActive && document.hidden) {
+            triggerScreenshotShield();
+        }
+    });
+
+    window.addEventListener("blur", () => {
+        if (isExamActive) {
+            triggerScreenshotShield();
+        }
+    });
+
+    function saveExamProgress() {
+        if (!isExamActive || !currentStudent) return;
+        const state = {
+            student: currentStudent,
+            selectedQuestions: selectedQuestions,
+            userAnswers: userAnswers,
+            currentIndex: currentIndex
+        };
+        sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify(state));
+    }
+
+    function clearExamProgress() {
+        sessionStorage.removeItem(EXAM_SESSION_KEY);
+    }
+
+    function restoreExamProgress(code) {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        if (!raw) return false;
+
+        try {
+            const saved = JSON.parse(raw);
+            if (!saved || !saved.student || saved.student.code !== code) return false;
+            if (!Array.isArray(saved.selectedQuestions) || saved.selectedQuestions.length !== 20) return false;
+
+            currentStudent = saved.student;
+            selectedQuestions = saved.selectedQuestions;
+            userAnswers = Array.isArray(saved.userAnswers) && saved.userAnswers.length === 20
+                ? saved.userAnswers
+                : new Array(20).fill(null);
+            currentIndex = typeof saved.currentIndex === "number"
+                ? Math.min(Math.max(saved.currentIndex, 0), 19)
+                : 0;
+            isExamActive = true;
+
+            activateExamView();
+            renderQuestion(true);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function activateExamView() {
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            if (isExamActive) {
+                history.go(1);
+                alert('امکان بازگشت به صفحه قبل در حین آزمون وجود ندارد.');
+            }
+        };
+
+        document.getElementById('student-badge').textContent = `${currentStudent.name} (نوبت ${currentStudent.attempt} از ${MAX_ATTEMPTS})`;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+        if (isExamActive) {
+            saveExamProgress();
+            e.preventDefault();
+            e.returnValue = 'در صورت رفرش صفحه، پس از ورود مجدد به همین سوال بازمی‌گردید.';
+            return e.returnValue;
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (!isExamActive) return;
+
+        const keyLower = (e.key || "").toLowerCase();
+        const isPrintScreen = e.key === "PrintScreen" || e.keyCode === 44;
+        const isWinSnip = (e.metaKey || e.ctrlKey) && e.shiftKey && (keyLower === "s" || keyLower === "i" || keyLower === "j");
+        const isMacShot = e.metaKey && e.shiftKey && (keyLower === "3" || keyLower === "4" || keyLower === "5");
+        const isReloadOrSave = e.key === "F5" || ((e.ctrlKey || e.metaKey) && (keyLower === "r" || keyLower === "s" || keyLower === "p" || keyLower === "u"));
+
+        if (isPrintScreen || isWinSnip || isMacShot) {
+            e.preventDefault();
+            triggerScreenshotShield();
+            return;
+        }
+
+        if (isReloadOrSave) {
+            saveExamProgress();
+            e.preventDefault();
+        }
+    });
+
+    window.addEventListener('keyup', function (e) {
+        if (isExamActive && (e.key === "PrintScreen" || e.keyCode === 44)) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText("").catch(() => {});
+            }
+            triggerScreenshotShield();
+        }
+    });
+
+    document.addEventListener('copy', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function (e) {
+        if (isExamActive && !e.target.closest('.left-node')) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('contextmenu', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    window.addEventListener('resize', () => {
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            drawMatchGlowLines();
+        }
+    });
+
+    function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getRandomQuestions(bank) {
+    const mcqPool = shuffleArray(bank.filter(q => q.type === "mcq")).slice(0, 13);
+    const tfPool = shuffleArray(bank.filter(q => q.type === "tf")).slice(0, 5);
+    const matchPool = shuffleArray(bank.filter(q => q.type === "match")).slice(0, 2);
+
+    // ترکیب و بُر زدن مجدد ۲۰ سوال تا ترتیب نمایش آن‌ها نیز تصادفی باشد
+    return shuffleArray([...mcqPool, ...tfPool, ...matchPool]);
+}
+
+    function showLoginError(msg) {
+        const el = document.getElementById('login-error');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!updateExamScheduleAndCountdown()) {
+            return;
+        }
+        const code = normalizeDigits(document.getElementById('studentCode').value);
+        const errorEl = document.getElementById('login-error');
+        errorEl.style.display = 'none';
+
+        if (!authorizedStudents[code]) {
+            showLoginError("این کد دانش‌آموزی در لیست مجاز این آزمون ثبت نشده است. لطفاً کد صحیح را وارد کنید.");
+            return;
+        }
+
+        const pastAttempts = getStudentAttempts(code);
+        if (pastAttempts >= MAX_ATTEMPTS) {
+            showLoginError(`شما حداکثر ${MAX_ATTEMPTS} بار مجاز به شرکت در این آزمون بوده‌اید و هر دو فرصت شما استفاده شده است.`);
+            return;
+        }
+
+        if (restoreExamProgress(code)) {
+            return;
+        }
+
+        currentStudent = {
+            code: code,
+            name: authorizedStudents[code].name,
+            father: authorizedStudents[code].father,
+            attempt: pastAttempts + 1
+        };
+
+        selectedQuestions = getRandomQuestions(questionBank, 20);
+        userAnswers = new Array(20).fill(null);
+        currentIndex = 0;
+        isExamActive = true;
+
+        saveExamProgress();
+        activateExamView();
+        renderQuestion(true);
+    });
+
+    function startQuestionTimer() {
+        clearInterval(questionTimerInterval);
+        timeLeft = QUESTION_TIME_LIMIT;
+        updateTimerUI();
+
+        questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerUI();
+
+            if (timeLeft <= 0) {
+                clearInterval(questionTimerInterval);
+                handleQuestionTimeout();
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        const timerDisplay = document.getElementById('timer-display');
+        const timerBadge = document.getElementById('timer-badge');
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 10) {
+            timerBadge.classList.add('warning');
+        } else {
+            timerBadge.classList.remove('warning');
+        }
+    }
+
+    function handleQuestionTimeout() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            submitExam();
+        }
+    }
+
+    function getTypeLabel(type) {
+        if (type === "match") return "وصل کردنی (درگ و دراپ)";
+        if (type === "tf") return "صحیح / غلط";
+        return "چهارگزینه‌ای";
+    }
+
+    function ensureMatchMap(q) {
+        if (typeof userAnswers[currentIndex] !== "object" || userAnswers[currentIndex] === null) {
+            userAnswers[currentIndex] = {};
+        }
+        return userAnswers[currentIndex];
+    }
+
+    function isMatchAnswerCorrect(q, mapObj) {
+        if (!mapObj || typeof mapObj !== "object") return false;
+        const keys = Object.keys(q.correctMap);
+        if (Object.keys(mapObj).length !== keys.length) return false;
+        return keys.every(k => Number(mapObj[k]) === Number(q.correctMap[k]));
+    }
+
+    function formatUserMatchSummary(q, mapObj) {
+        if (!mapObj || Object.keys(mapObj).length === 0) return "بدون اتصال";
+        return Object.keys(mapObj)
+            .sort((a, b) => Number(a) - Number(b))
+            .map(lIdx => `${q.leftItems[lIdx]}←${q.rightItems[mapObj[lIdx]]}`)
+            .join(" | ");
+    }
+
+    function connectMatchPair(leftIdx, rightIdx) {
+        const q = selectedQuestions[currentIndex];
+        const mapObj = ensureMatchMap(q);
+
+        Object.keys(mapObj).forEach(existingLeft => {
+            if (Number(mapObj[existingLeft]) === Number(rightIdx) && Number(existingLeft) !== Number(leftIdx)) {
+                delete mapObj[existingLeft];
+            }
+        });
+
+        if (Number(mapObj[leftIdx]) === Number(rightIdx)) {
+            delete mapObj[leftIdx];
+        } else {
+            mapObj[leftIdx] = Number(rightIdx);
+        }
+
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(q);
+    }
+
+    document.getElementById('clear-match-btn').addEventListener('click', () => {
+        userAnswers[currentIndex] = {};
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(selectedQuestions[currentIndex]);
+    });
+
+    function renderMatchQuestion(q) {
+        const mapObj = ensureMatchMap(q);
+        const leftCol = document.getElementById('match-left-col');
+        const rightCol = document.getElementById('match-right-col');
+
+        leftCol.innerHTML = `<div class="match-col-header">${q.leftTitle || "ستون اول"}</div>`;
+        rightCol.innerHTML = `<div class="match-col-header">${q.rightTitle || "ستون دوم"}</div>`;
+
+        q.leftItems.forEach((text, lIdx) => {
+            const isConnected = Object.prototype.hasOwnProperty.call(mapObj, lIdx);
+            const isPicked = pickedLeftIdx === lIdx;
+            const node = document.createElement('div');
+            node.className = `match-node left-node ${isConnected ? "connected" : ""} ${isPicked ? "picked" : ""}`;
+            node.dataset.leftIdx = lIdx;
+            node.draggable = true;
+            node.innerHTML = `
+                <span>${text}</span>
+                <span class="port-dot" data-port="left-${lIdx}"></span>
+            `;
+
+            node.addEventListener('dragstart', (e) => {
+                draggedLeftIdx = lIdx;
+                pickedLeftIdx = lIdx;
+                e.dataTransfer.setData('text/plain', String(lIdx));
+            });
+
+            node.addEventListener('click', () => {
+                pickedLeftIdx = (pickedLeftIdx === lIdx) ? null : lIdx;
+                renderMatchQuestion(q);
+            });
+
+            leftCol.appendChild(node);
+        });
+
+        q.rightItems.forEach((text, rIdx) => {
+            const isConnected = Object.values(mapObj).map(Number).includes(rIdx);
+            const node = document.createElement('div');
+            node.className = `match-node right-node ${isConnected ? "connected" : ""}`;
+            node.dataset.rightIdx = rIdx;
+            node.innerHTML = `
+                <span class="port-dot" data-port="right-${rIdx}"></span>
+                <span>${text}</span>
+            `;
+
+            node.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                node.classList.add('drag-over');
+            });
+
+            node.addEventListener('dragleave', () => {
+                node.classList.remove('drag-over');
+            });
+
+            node.addEventListener('drop', (e) => {
+                e.preventDefault();
+                node.classList.remove('drag-over');
+                const fromData = e.dataTransfer.getData('text/plain');
+                const sourceLeft = draggedLeftIdx !== null ? draggedLeftIdx : (fromData !== "" ? Number(fromData) : pickedLeftIdx);
+                if (sourceLeft !== null && !Number.isNaN(sourceLeft)) {
+                    connectMatchPair(sourceLeft, rIdx);
+                }
+                draggedLeftIdx = null;
+            });
+
+            node.addEventListener('click', () => {
+                if (pickedLeftIdx !== null) {
+                    connectMatchPair(pickedLeftIdx, rIdx);
+                } else {
+                    Object.keys(mapObj).forEach(k => {
+                        if (Number(mapObj[k]) === Number(rIdx)) {
+                            delete mapObj[k];
+                        }
+                    });
+                    saveExamProgress();
+                    renderMatchQuestion(q);
+                }
+            });
+
+            rightCol.appendChild(node);
+        });
+
+        const totalPairs = q.leftItems.length;
+        const currentPairs = Object.keys(mapObj).length;
+        document.getElementById('match-counter').textContent = `اتصال‌ها: ${currentPairs} از ${totalPairs}`;
+
+        requestAnimationFrame(() => drawMatchGlowLines());
+    }
+
+    function drawMatchGlowLines() {
+        const q = selectedQuestions[currentIndex];
+        if (!q || q.type !== "match") return;
+
+        const svg = document.getElementById('match-svg');
+        const svgLayer = document.getElementById('match-svg-layer');
+        const board = document.getElementById('match-board');
+        if (!svg || !svgLayer || !board) return;
+
+        const layerRect = svgLayer.getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${Math.max(layerRect.width, 10)} ${Math.max(layerRect.height, 10)}`);
+        svg.innerHTML = "";
+
+        const mapObj = ensureMatchMap(q);
+        Object.keys(mapObj).forEach(lIdx => {
+            const rIdx = mapObj[lIdx];
+            const leftPort = board.querySelector(`[data-port="left-${lIdx}"]`);
+            const rightPort = board.querySelector(`[data-port="right-${rIdx}"]`);
+            if (!leftPort || !rightPort) return;
+
+            const lRect = leftPort.getBoundingClientRect();
+            const rRect = rightPort.getBoundingClientRect();
+
+            const x1 = lRect.left + lRect.width / 2 - layerRect.left;
+            const y1 = lRect.top + lRect.height / 2 - layerRect.top;
+            const x2 = rRect.left + rRect.width / 2 - layerRect.left;
+            const y2 = rRect.top + rRect.height / 2 - layerRect.top;
+
+            const midX = (x1 + x2) / 2;
+            const pathD = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathD);
+            path.setAttribute("class", "glow-line");
+            svg.appendChild(path);
+        });
+    }
+
+    function renderQuestion(resetTimer = false) {
+        const q = selectedQuestions[currentIndex];
+        const letters = ['الف', 'ب', 'ج', 'د'];
+        pickedLeftIdx = null;
+        draggedLeftIdx = null;
+
+        document.getElementById('question-counter').textContent = `سوال ${currentIndex + 1} از ۲۰`;
+        document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 20) * 100}%`;
+        document.getElementById('lesson-tag').textContent = q.lesson;
+        document.getElementById('type-tag').textContent = getTypeLabel(q.type);
+        document.getElementById('question-text').textContent = `${currentIndex + 1}- ${q.q}`;
+
+        const matchStage = document.getElementById('match-stage');
+        const tfContainer = document.getElementById('tf-container');
+        const optionsContainer = document.getElementById('options-container');
+
+        matchStage.classList.add('hidden');
+        tfContainer.classList.add('hidden');
+        optionsContainer.classList.add('hidden');
+        optionsContainer.innerHTML = '';
+        tfContainer.innerHTML = '';
+
+        if (q.type === "match") {
+            matchStage.classList.remove('hidden');
+            renderMatchQuestion(q);
+        } else if (q.type === "tf") {
+            tfContainer.classList.remove('hidden');
+            const cardsData = [
+                { idx: 0, text: "صحیح است", symbol: "✔", cls: "true-card" },
+                { idx: 1, text: "غلط است", symbol: "✖", cls: "false-card" }
+            ];
+            cardsData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `tf-card ${item.cls} ${userAnswers[currentIndex] === item.idx ? "selected" : ""}`;
+                card.innerHTML = `
+                    <div class="tf-icon">${item.symbol}</div>
+                    <div class="tf-label">${item.text}</div>
+                `;
+                card.onclick = () => {
+                    userAnswers[currentIndex] = item.idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                tfContainer.appendChild(card);
+            });
+        } else {
+            optionsContainer.classList.remove('hidden');
+            q.options.forEach((optText, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+                div.innerHTML = `
+                    <span class="option-circle">${letters[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                div.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                optionsContainer.appendChild(div);
+            });
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        if (currentIndex === 19) {
+            nextBtn.textContent = 'ثبت آزمون و مشاهده کارنامه ✔';
+            nextBtn.style.background = 'var(--success)';
+        } else {
+            nextBtn.textContent = 'ثبت پاسخ و سوال بعدی ⬅';
+            nextBtn.style.background = 'var(--primary)';
+        }
+
+        if (resetTimer) {
+            startQuestionTimer();
+        }
+    }
+
+    function hasUserAnsweredCurrent(q) {
+        const ans = userAnswers[currentIndex];
+        if (q.type === "match") {
+            return ans && typeof ans === "object" && Object.keys(ans).length === q.leftItems.length;
+        }
+        return ans !== null && ans !== undefined;
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        const q = selectedQuestions[currentIndex];
+        if (currentIndex < 19) {
+            if (!hasUserAnsweredCurrent(q)) {
+                if (!confirm('پاسخ این سوال کامل نیست! اگر به سوال بعدی بروید نمره این سوال صفر می‌شود. ادامه می‌دهید؟')) {
+                    return;
+                }
+            }
+            clearInterval(questionTimerInterval);
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            const msg = !hasUserAnsweredCurrent(q)
+                ? 'پاسخ سوال آخر کامل نیست (نمره آن صفر خواهد شد). آیا آزمون ثبت نهایی شود؟'
+                : 'آیا از ثبت نهایی آزمون و ارسال نتایج مطمئن هستید؟';
+
+            if (confirm(msg)) {
+                clearInterval(questionTimerInterval);
+                submitExam();
+            }
+        }
+    });
+
+    function submitExam() {
+        clearInterval(questionTimerInterval);
+        isExamActive = false;
+        hideScreenshotShield();
+        clearExamProgress();
+
+        const attemptsKey = getAttemptsKey(currentStudent.code);
+        const updatedAttempts = getStudentAttempts(currentStudent.code) + 1;
+        localStorage.setItem(attemptsKey, String(updatedAttempts));
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+        const summaryDetails = [];
+
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        selectedQuestions.forEach((q, idx) => {
+            const uAns = userAnswers[idx];
+            const itemDiv = document.createElement('div');
+            const qKind = getTypeLabel(q.type);
+
+            if (q.type === "match") {
+                const mapObj = (uAns && typeof uAns === "object") ? uAns : {};
+                const pairCount = Object.keys(mapObj).length;
+                if (pairCount === 0) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون اتصال / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (isMatchAnswerCorrect(q, mapObj)) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (نمره: ۰) | ✔ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            } else {
+                if (uAns === null || uAns === undefined) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون پاسخ / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (uAns === q.answer) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ پاسخ شما: ${q.options[uAns]} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ پاسخ شما: ${q.options[uAns]} (نمره: ۰) | ✔ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            }
+
+            reviewContainer.appendChild(itemDiv);
+        });
+
+        const finalScore = correctCount;
+        const percentage = Math.round((correctCount / 20) * 100);
+
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        document.getElementById('res-name').textContent = currentStudent.name;
+        document.getElementById('res-code').textContent = currentStudent.code;
+        document.getElementById('res-father').textContent = currentStudent.father;
+        document.getElementById('res-attempt').textContent = `نوبت ${updatedAttempts} از ${MAX_ATTEMPTS}`;
+
+        document.getElementById('final-score').textContent = finalScore;
+        document.getElementById('stat-correct').textContent = correctCount;
+        document.getElementById('stat-wrong').textContent = wrongCount;
+        document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+        sendResultsToSheet({
+            timestamp: new Date().toLocaleString('fa-IR'),
+            studentCode: currentStudent.code,
+            attemptNumber: updatedAttempts,
+            fullName: currentStudent.name,
+            fatherName: currentStudent.father,
+            score: finalScore,
+            percentage: percentage + "%",
+            correctCount: correctCount,
+            wrongCount: wrongCount,
+            unansweredCount: unansweredCount,
+            questionsSummary: summaryDetails.join(" | ")
+        });
+    }
+
+    function sendResultsToSheet(payload) {
+        const statusEl = document.getElementById('sync-status');
+
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '⚠ لینک گوگل اسکریپت تنظیم نشده است (نتایج فقط در صفحه نمایش داده شدند).';
+            return;
+        }
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            statusEl.className = 'sync-status sync-success';
+            statusEl.textContent = '✅ نتایج آزمون با موفقیت به گوگل شیت ارسال و ثبت شد.';
+        })
+        .catch(() => {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '❌ خطا در ارسال به گوگل شیت! لطفاً از کارنامه خود عکس بگیرید.';
+        });
+    }
+
+    function toPersianDigitsSchedule(val) {
+        const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        return String(val).replace(/\d/g, (d) => persianDigits[Number(d)]);
+    }
+
+    function formatScheduleDuration(diffMs) {
+        if (diffMs <= 0) return "۰۰:۰۰:۰۰";
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(minutes).padStart(2, "0");
+        const ss = String(seconds).padStart(2, "0");
+
+        const timePart = `${hh}:${mm}:${ss}`;
+        const formatted = days > 0 ? `${days}d ${timePart}` : timePart;
+        return toPersianDigitsSchedule(formatted);
+    }
+
+    function updateExamScheduleAndCountdown() {
+        const nowMs = Date.now();
+        const startMs = EXAM_START_ISO ? Date.parse(EXAM_START_ISO) : NaN;
+        const endMs   = EXAM_END_ISO   ? Date.parse(EXAM_END_ISO)   : NaN;
+
+        const examBox = document.getElementById("exam-container");
+        const scheduleBox = document.getElementById("exam-schedule-box");
+        const scheduleMsg = document.getElementById("exam-schedule-message");
+        const countdownEl = document.getElementById("exam-countdown-timer");
+
+        // ۱. هنوز زمان شروع نرسیده است
+        if (!isNaN(startMs) && nowMs < startMs) {
+            if (examBox) examBox.style.display = "none";
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#eff6ff";
+                scheduleBox.style.color = "#1d4ed8";
+                scheduleBox.style.border = "1px solid #bfdbfe";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون هنوز فعال نشده است. زمان باقی‌مانده تا شروع آزمون (ساعت ۲۱:۰۰):";
+            }
+            if (countdownEl) {
+                countdownEl.textContent = formatScheduleDuration(startMs - nowMs);
+            }
+            return false;
+        }
+
+        // ۲. مهلت آزمون تمام شده است
+        if (!isNaN(endMs) && nowMs > endMs) {
+            if (examBox) examBox.style.display = "none";
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#fef2f2";
+                scheduleBox.style.color = "#b91c1c";
+                scheduleBox.style.border = "1px solid #fecaca";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون غیرفعال است. مهلت شرکت در آزمون به پایان رسیده است.";
+            }
+            if (countdownEl) {
+                countdownEl.textContent = "";
+            }
+            return false;
+        }
+
+        // ۳. آزمون در بازه مجاز فعال است
+        if (examBox) examBox.style.display = "block";
+        if (!isNaN(endMs) && nowMs <= endMs) {
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#f0fdf4";
+                scheduleBox.style.color = "#15803d";
+                scheduleBox.style.border = "1px solid #bbf7d0";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون فعال است. زمان باقی‌مانده تا پایان مهلت آزمون:";
+            }
+            if (countdownEl) {
+                countdownEl.textContent = formatScheduleDuration(endMs - nowMs);
+            }
+        } else if (scheduleBox) {
+            scheduleBox.style.display = "none";
+        }
+
+        return true;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateExamScheduleAndCountdown();
+        setInterval(updateExamScheduleAndCountdown, 1000);
+    });
+</script>
+
+</body>
+</html>
